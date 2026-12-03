@@ -1,19 +1,10 @@
 "use client";
 import Link from "next/link";
 import { PAGE_CONTAINER_CLASS } from "@/lib/layout";
-
-interface Notice {
-  id: string;
-  title: string;
-  content: string;
-  created_at?: string | null;
-  start_at?: string | null;
-  createdAt?: string;
-  category?: string;
-}
+import type { PublicNotice } from "@/lib/notices";
 
 interface NoticeDetailClientProps {
-  notice: Notice;
+  notice: PublicNotice;
 }
 
 export default function NoticeDetailClient({ notice }: NoticeDetailClientProps) {
@@ -33,10 +24,20 @@ export default function NoticeDetailClient({ notice }: NoticeDetailClientProps) 
         {/* 메인 콘텐츠 */}
         <div className="space-y-8">
           {/* 공지 내용 */}
-          <div className="dg-panel p-5 sm:p-8">
-            <div className="text-gray-700 whitespace-pre-line leading-relaxed text-lg">
-              {notice.content}
-            </div>
+          <div className="dg-panel space-y-6 p-5 sm:p-8">
+            {notice.content && (
+              <div className="text-gray-700 whitespace-pre-line leading-relaxed text-lg">
+                {notice.content}
+              </div>
+            )}
+            {notice.image_urls?.map((url, index) => (
+              <img
+                key={`${index}-${url}`}
+                src={url}
+                alt={`${notice.title} 첨부 이미지 ${index + 1}`}
+                className="mx-auto block h-auto max-w-full"
+              />
+            ))}
           </div>
         </div>
 
