@@ -94,6 +94,18 @@ test("photo-only updates omit unchanged legacy fields and preserve coordinate pa
   assert.deepEqual(buildFactoryPatch({ ...original, images: [] }, { ...original, images: ["https://example.com/photo.jpg"] }), { images: [] });
 });
 
+test("Miho Fashion uses its upright portrait and keeps the gallery order", () => {
+  const name = "미호패션";
+  const original = `https://m7fjtbfe2aen7kcw.public.blob.vercel-storage.com/${encodeURIComponent(name)}/20250716_090508.jpg`;
+  const corrected = "/images/miho-fashion-portrait.webp";
+  const gallery = getFactoryImages({ name, image: original });
+  assert.equal(gallery[0], corrected);
+  assert.equal(gallery.length, 10);
+  assert.deepEqual(getFactoryImages({ name }), gallery);
+  const custom = "https://example.com/new-cover.jpg";
+  assert.deepEqual(getFactoryImages({ name, images: [custom, original] }), [custom, corrected]);
+});
+
 test("factory images prefer DB values and restore complete legacy galleries", () => {
   assert.deepEqual(getFactoryImages({ company_name: "신규공장", images: ["https://example.com/a.jpg"] }), ["https://example.com/a.jpg"]);
   const gallery = getFactoryImages({ company_name: "강훈무역", images: [] });
