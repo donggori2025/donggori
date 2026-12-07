@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
     const description = (rawDescription || `${region ? `${region} ` : ""}봉제공장 정보를 확인하고 문의할 수 있습니다.`)
       .replace(/\s+/g, " ")
       .slice(0, 160);
-    const images = getFactoryImages(factory).filter((url) => /^https?:\/\//i.test(url));
+    const images = getFactoryImages(factory).filter((url) => url.startsWith("/images/") || /^https?:\/\//i.test(url));
     const canonical = `/factories/${encodeURIComponent(id)}`;
 
     return {
